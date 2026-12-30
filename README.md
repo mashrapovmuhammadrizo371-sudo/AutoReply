@@ -1,24 +1,17 @@
-# AutoReply
+# LOFTBEK — Furniture & Interior
 
-Public SaaS platform for Instagram comment automation.
+AutoReply starter loyihasi LOFTBEK uslubidagi mebel katalogi va kompaniya saytiga aylantirilmoqda.
 
-## Planned features
-- Secure user accounts and workspace isolation
-- Connect eligible Instagram Professional accounts through Meta's official authorization flow
-- Configure keyword rules and approved comment/DM responses
-- Process Meta webhooks safely with duplicate-event protection
-- Free and paid plans with server-enforced limits
-- Usage logs, privacy controls, and account disconnection
+## Current frontend
+- Next.js App Router, React, TypeScript
+- Responsive landing page and navigation
+- Product catalogue with category filters and search
+- Product detail modal and local demo cart
+- Projects, process, reviews and callback form UI
+- CSS transitions, hover effects and entrance animations
+- Reduced-motion accessibility support
 
-## Current status
-**Foundation stage.** The current web interface is a starter/demo only. Instagram OAuth, Meta permissions, webhooks, database persistence, billing, and production security are not implemented yet.
-
-## Stack
-- Next.js App Router
-- React and TypeScript
-- CSS modules via global stylesheet for the starter UI
-
-## Local development
+## Run locally
 Requires Node.js 20.9+.
 
 ```bash
@@ -26,7 +19,5 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-## Before public launch
-Configure Meta's official developer app and required permissions, complete applicable App Review/Advanced Access steps, add a privacy policy and data-deletion process, use encrypted token storage, and configure production hosting and monitoring. Never commit access tokens, app secrets, or user credentials.
+## Important
+This is currently a frontend demonstration. Product data, cart, and callback form are local UI state only. A production launch still needs an authorized admin/CMS, database, order API, secure form handling, real product photography, verified business details, and deployment configuration. Do not treat demo submissions as real orders.
