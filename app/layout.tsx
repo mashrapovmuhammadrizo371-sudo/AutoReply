@@ -2,19 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AutoReply — Instagram uchun aqlli avtomatlashtirish",
-  description:
-    "Instagram izohlari va kalit so‘zlar uchun javob qoidalarini boshqarish platformasi.",
+  title: "LOFTBEK — Zamonaviy ofis va uy mebellari",
+  description: "Ofis va uy uchun zamonaviy mebellar, individual loyihalar va qulay yechimlar. Toshkent bo‘ylab yetkazib berish.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="uz">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (<html lang="uz"><body>{children}</body></html>);
 }
