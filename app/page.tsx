@@ -1,80 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-const initialRules = [
-  { keyword: "narx", reply: "Narxni Direct orqali yubordik! 💬", dm: "Assalomu alaykum! Mahsulot narxi: 150 000 so‘m. Batafsil ma’lumot uchun yozishingiz mumkin.", active: true },
-  { keyword: "manzil", reply: "Manzilni Direct’ga yubordik 📍", dm: "Assalomu alaykum! Manzilimiz: bu yerga manzilni kiriting.", active: true },
-  { keyword: "katalog", reply: "Katalogni Direct orqali yubordik ✨", dm: "Assalomu alaykum! Katalog: bu yerga havolani kiriting.", active: false },
+const products = [
+  { id: 1, name: "Horizon", category: "Rahbar stollari", price: 3895000, old: 4997000, tag: "Bestseller", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85", detail: "Minimalistik dizayn, keng ish yuzasi va kundalik foydalanish uchun mustahkam konstruksiya." },
+  { id: 2, name: "Connect", category: "Ish stollari", price: 4197000, old: 4997000, tag: "−16%", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85", detail: "Zamonaviy ofislar uchun ergonomik va ixcham ish stoli." },
+  { id: 3, name: "Monarch", category: "Rahbar stollari", price: 5999000, old: 6898000, tag: "Premium", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85", detail: "Rahbar kabineti uchun premium ko‘rinish va sifatli materiallar." },
+  { id: 4, name: "Cluster 4", category: "Bench-sistemalar", price: 7480000, old: 11223000, tag: "−33%", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85", detail: "Jamoaviy ishlash uchun to‘rt kishilik zamonaviy workstation." },
+  { id: 5, name: "Loft Shelf", category: "Stellajlar", price: 1890000, old: 2290000, tag: "Yangi", image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=1000&q=85", detail: "Ochiq saqlash tizimi va loft uslubidagi metall karkas." },
+  { id: 6, name: "Lounge", category: "Yumshoq mebel", price: 3290000, old: 3790000, tag: "−13%", image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1000&q=85", detail: "Kutish zonalari va uchrashuv xonalari uchun qulay yumshoq mebel." },
 ];
+const categories = ["Barchasi", "Rahbar stollari", "Ish stollari", "Bench-sistemalar", "Stellajlar", "Yumshoq mebel"];
+const money = (n: number) => new Intl.NumberFormat("uz-UZ").format(n) + " so‘m";
 
 export default function Home() {
-  const [tab, setTab] = useState("overview");
-  const [rules, setRules] = useState(initialRules);
-  const [showNotice, setShowNotice] = useState(false);
-
-  function toggleRule(index: number) {
-    setRules((current) =>
-      current.map((rule, i) => (i === index ? { ...rule, active: !rule.active } : rule))
-    );
-  }
-
+  const [category, setCategory] = useState("Barchasi");
+  const [query, setQuery] = useState("");
+  const [cart, setCart] = useState<number[]>([]);
+  const [selected, setSelected] = useState<(typeof products)[number] | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const visible = useMemo(() => products.filter(p => (category === "Barchasi" || p.category === category) && p.name.toLowerCase().includes(query.toLowerCase())), [category, query]);
+  const addToCart = (id: number) => setCart(old => [...old, id]);
   return (
-    <main className="app-shell">
-      <aside className="sidebar">
-        <a className="brand" href="#" aria-label="AutoReply bosh sahifa">
-          <span className="brand-mark">A<span>↗</span></span>
-          <span>AutoReply<small>SMART SOCIAL TOOLS</small></span>
-        </a>
-        <div className="workspace-label">ISH MAYDONI</div>
-        <nav className="nav-list" aria-label="Asosiy menyu">
-          <button className={tab === "overview" ? "nav-item active" : "nav-item"} onClick={() => setTab("overview")}><span>▦</span> Umumiy ko‘rinish</button>
-          <button className={tab === "rules" ? "nav-item active" : "nav-item"} onClick={() => setTab("rules")}><span>⌘</span> Javob qoidalari <b>{rules.length}</b></button>
-          <button className={tab === "inbox" ? "nav-item active" : "nav-item"} onClick={() => setTab("inbox")}><span>↗</span> Direct xabarlar</button>
-          <button className={tab === "analytics" ? "nav-item active" : "nav-item"} onClick={() => setTab("analytics")}><span>▥</span> Statistika</button>
+    <main>
+      <div className="topline"><span>Toshkent bo‘ylab bepul yetkazib berish</span><span>24 oygacha 0% muddatli to‘lov</span><a href="tel:+998947772272">+998 (94) 777-22-72</a></div>
+      <header className="header">
+        <a className="logo" href="#home"><span className="logo-mark">L</span><span>LOFTBEK<small>FURNITURE & INTERIOR</small></span></a>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menyuni ochish">☰</button>
+        <nav className={menuOpen ? "nav open" : "nav"}>
+          <a href="#catalog" onClick={() => setMenuOpen(false)}>Katalog</a><a href="#projects" onClick={() => setMenuOpen(false)}>Loyihalar</a><a href="#about" onClick={() => setMenuOpen(false)}>Biz haqimizda</a><a href="#reviews" onClick={() => setMenuOpen(false)}>Sharhlar</a><a href="#contacts" onClick={() => setMenuOpen(false)}>Kontaktlar</a>
         </nav>
-        <div className="sidebar-bottom">
-          <div className="plan-card">
-            <div className="plan-icon">✦</div>
-            <strong>Free tarif</strong>
-            <p>Sinov rejimidagi ish maydoni</p>
-            <button onClick={() => setShowNotice(true)}>Tariflarni ko‘rish <span>→</span></button>
-          </div>
-          <div className="profile-row"><div className="avatar">AR</div><div><strong>Demo foydalanuvchi</strong><small>Demo ish maydoni</small></div><span className="dots">•••</span></div>
-        </div>
-      </aside>
+        <div className="header-actions"><a className="phone" href="tel:+998947772272">+998 94 777 22 72</a><button className="cart-button" onClick={() => document.getElementById("cart-panel")?.scrollIntoView({behavior:"smooth"})}>Savat <span>{cart.length}</span></button></div>
+      </header>
 
-      <section className="main-panel">
-        <header className="topbar">
-          <div className="breadcrumbs">Ish maydoni <span>/</span> <strong>{tab === "overview" ? "Umumiy ko‘rinish" : tab === "rules" ? "Javob qoidalari" : tab === "inbox" ? "Direct xabarlar" : "Statistika"}</strong></div>
-          <div className="topbar-right"><span className="demo-pill"><i /> DEMO REJIMI</span><button className="help-button" onClick={() => setShowNotice(true)}>Yordam ↗</button></div>
-        </header>
-
-        <div className="content">
-          {showNotice && <div className="notice"><div><strong>Bu hozircha demo interfeys.</strong><p>Instagram ulanishi va haqiqiy xabar yuborish hali sozlanmagan. Keyingi bosqichda Meta rasmiy API integratsiyasi qo‘shiladi.</p></div><button aria-label="Bildirishnomani yopish" onClick={() => setShowNotice(false)}>×</button></div>}
-
-          {tab === "overview" && <>
-            <div className="page-heading"><div><div className="eyebrow">SHAXSIY ISH MAYDONINGIZ</div><h1>Umumiy ko‘rinish <span>✦</span></h1><p>Instagram muloqotlarini bitta joydan boshqarishga tayyormisiz?</p></div><button className="primary-button" onClick={() => setTab("rules")}>＋ Qoida yaratish</button></div>
-            <div className="connect-banner"><div className="connect-symbol">◎</div><div className="connect-copy"><strong>Instagram akkauntingiz hali ulanmagan</strong><p>Rasmiy Meta ulanishini sozlaganimizdan keyin izohlar va xabarlar shu yerda ko‘rinadi.</p></div><span className="coming-soon">KEYINGI BOSQICH</span></div>
-            <div className="section-title-row"><div><h2>Faollik ko‘rsatkichi</h2><p>Demo ish maydoni uchun namunaviy ko‘rsatkichlar</p></div><span className="period-select">Oxirgi 7 kun⌄</span></div>
-            <div className="stats-grid">
-              <article className="stat-card"><div className="stat-top"><span>Avtomatik javoblar</span><span className="stat-icon violet">↗</span></div><strong>0</strong><small><span className="muted-dot" /> Instagram ulanmagan</small></article>
-              <article className="stat-card"><div className="stat-top"><span>Direct xabarlar</span><span className="stat-icon peach">✉</span></div><strong>0</strong><small><span className="muted-dot" /> Hozircha xabar yo‘q</small></article>
-              <article className="stat-card"><div className="stat-top"><span>Faol qoidalar</span><span className="stat-icon mint">⌘</span></div><strong>{rules.filter((rule) => rule.active).length}</strong><small>Demo qoidalar ro‘yxatida</small></article>
-            </div>
-            <div className="lower-grid">
-              <section className="panel-card"><div className="card-heading"><div><h2>Javob qoidalari</h2><p>Kalit so‘zlar va avtomatik harakatlar</p></div><button className="text-button" onClick={() => setTab("rules")}>Barchasi →</button></div><div className="rules-list">{rules.slice(0, 3).map((rule, i) => <div className="rule-row" key={rule.keyword}><div className="keyword-icon">⌘</div><div className="rule-info"><strong>{rule.keyword}</strong><small>{rule.dm}</small></div><button className={rule.active ? "toggle on" : "toggle"} onClick={() => toggleRule(i)} aria-label={rule.active ? rule.keyword + " qoidasini o‘chirish" : rule.keyword + " qoidasini yoqish"}><span /></button></div>)}</div></section>
-              <section className="panel-card activity-card"><div className="card-heading"><div><h2>Oxirgi faollik</h2><p>Tizim hodisalari</p></div><span className="live-label"><i /> DEMO</span></div><div className="empty-state"><div className="empty-icon">⌁</div><strong>Hali faollik yo‘q</strong><p>Instagram akkauntingiz ulangandan keyin hodisalar shu yerda ko‘rinadi.</p></div></section>
-            </div>
-          </>}
-
-          {tab === "rules" && <><div className="page-heading"><div><div className="eyebrow">AVTOMATLASHTIRISH</div><h1>Javob qoidalari <span>✦</span></h1><p>Kalit so‘zga mos izoh javobi va Direct matnini sozlang.</p></div><button className="primary-button" onClick={() => setShowNotice(true)}>＋ Yangi qoida</button></div><div className="panel-card rules-page"><div className="card-heading"><div><h2>Kalit so‘zlar</h2><p>Namunaviy qoidalar — faqat ushbu sahifada ishlaydi</p></div><span className="coming-soon">DEMO</span></div>{rules.map((rule, i) => <div className="rule-detail" key={rule.keyword}><div className="keyword-icon">⌘</div><div className="rule-detail-content"><div className="rule-detail-top"><strong>{rule.keyword}</strong><span className={rule.active ? "status active-status" : "status"}>{rule.active ? "Faol" : "O‘chiq"}</span></div><p><b>Izohga javob:</b> {rule.reply}</p><p><b>Direct matni:</b> {rule.dm}</p></div><button className={rule.active ? "toggle on" : "toggle"} onClick={() => toggleRule(i)} aria-label="Qoidani yoqish yoki o‘chirish"><span /></button></div>)}</div></>}
-
-          {tab === "inbox" && <div className="empty-page"><div className="empty-icon">✉</div><div className="eyebrow">XABARLAR</div><h1>Direct xabarlar</h1><p>Instagram akkaunti ulanmagan. Meta rasmiy API integratsiyasi keyingi bosqichda qo‘shiladi.</p><button className="primary-button" onClick={() => setShowNotice(true)}>Ulanish haqida</button></div>}
-          {tab === "analytics" && <div className="empty-page"><div className="empty-icon">▥</div><div className="eyebrow">HISOBOTLAR</div><h1>Statistika</h1><p>Haqiqiy ko‘rsatkichlar Instagram integratsiyasi ishga tushgach ko‘rsatiladi.</p></div>}
-          <footer className="footer"><span>© 2026 AutoReply</span><span>Oddiyroq muloqot. Aqlliroq avtomatlashtirish.</span><span><i /> Tizim demo holatida</span></footer>
-        </div>
+      <section className="hero" id="home">
+        <div className="hero-image" />
+        <div className="hero-shade" />
+        <div className="hero-content reveal"><div className="eyebrow light">OFIS VA UY UCHUN MEBEL</div><h1>Makoningizga<br/><em>xarakter</em> bering.</h1><p>Zamonaviy ofis mebellari. Puxta dizayn, qulaylik va sifat — bitta makonda.</p><div className="hero-buttons"><a className="btn btn-light" href="#catalog">Katalogni ko‘rish <span>↗</span></a><a className="hero-link" href="#projects">Loyihalarimiz <span>→</span></a></div></div>
+        <div className="hero-bottom"><span>01 / 03</span><span className="hero-line"/><span>DESIGN THAT WORKS</span></div>
+        <div className="hero-note"><b>01</b><span>Funksional dizayn<br/>har bir detalda</span></div>
       </section>
+
+      <section className="benefits"><div><b>01</b><span><strong>Bepul yetkazib berish</strong><small>Toshkent shahri bo‘ylab</small></span></div><div><b>02</b><span><strong>0% muddatli to‘lov</strong><small>24 oygacha qulay to‘lov</small></span></div><div><b>03</b><span><strong>Buyurtma asosida</strong><small>Sizning makoningizga mos</small></span></div><div><b>04</b><span><strong>Kafolat va servis</strong><small>Sotuvdan keyingi yordam</small></span></div></section>
+
+      <section className="catalog section" id="catalog">
+        <div className="section-head"><div><div className="eyebrow">TANLANGAN MAHSULOTLAR</div><h2>Har bir makon uchun<br/><em>to‘g‘ri yechim.</em></h2></div><p>Ofis mebellarining zamonaviy kolleksiyasi bilan tanishing. Sifat va qulaylik uyg‘unligi.</p></div>
+        <div className="catalog-tools"><div className="filters">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div><input className="search" placeholder="Mahsulot qidirish..." value={query} onChange={e=>setQuery(e.target.value)}/></div>
+        <div className="product-grid">{visible.map((p,i)=><article className="product-card" key={p.id} style={{animationDelay:(i*70)+"ms"}}><button className="product-image" onClick={()=>setSelected(p)}><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><span className="quick-view">Ko‘rish ↗</span></button><div className="product-meta"><span>{p.category}</span><span>№ 0{p.id}</span></div><div className="product-title"><h3>{p.name}</h3><button onClick={()=>setSelected(p)} aria-label={p.name+" haqida"}>↗</button></div><div className="prices"><strong>{money(p.price)}</strong><del>{money(p.old)}</del></div><button className="add-button" onClick={()=>addToCart(p.id)}>Savatga qo‘shish <span>＋</span></button></article>)}</div>
+        {visible.length===0 && <div className="no-results">Bu so‘rov bo‘yicha mahsulot topilmadi.</div>}
+        <div className="center"><a className="btn btn-outline" href="#contacts">Barcha mahsulotlar haqida so‘rash ↗</a></div>
+      </section>
+
+      <section className="statement" id="about"><div className="statement-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Zamonaviy ofis interyeri"/></div><div className="statement-copy"><div className="eyebrow light">LOFTBEK HAQIDA</div><h2>Biz shunchaki<br/>mebel emas,<br/><em>muhit yaratamiz.</em></h2><p>Har bir loyiha — mijozning ish uslubi, jamoasi va maqsadlariga mos alohida yechim. Biz g‘oyadan tayyor makongacha birga ishlaymiz.</p><a className="text-link light-link" href="#projects">Bizning yondashuvimiz <span>↗</span></a><div className="statement-stats"><div><strong>150+</strong><small>jihozlangan makon</small></div><div><strong>10+</strong><small>yillik tajriba</small></div><div><strong>100%</strong><small>individual yondashuv</small></div></div></div></section>
+
+      <section className="projects section" id="projects"><div className="section-head"><div><div className="eyebrow">BIZNING ISHLAR</div><h2>G‘oyadan — <em>natijagacha.</em></h2></div><p>Biz amalga oshirgan loyihalar. Har bir makon ortida alohida hikoya va puxta reja bor.</p></div><div className="project-grid"><article className="project large"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1300&q=85" alt="Zamonaviy kompaniya ofisi"/><div className="project-overlay"><span>01 / KORPORATIV OFIS</span><h3>ALGO GROUP</h3><p>680 m² · 150 ish o‘rni</p></div></article><article className="project"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85" alt="Ofis uchrashuv zonasi"/><div className="project-overlay"><span>02 / ISH MAKONI</span><h3>Vazzaro</h3><p>160 m² · Maxsus loyiha</p></div></article><article className="project"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Ochiq reja ofis"/><div className="project-overlay"><span>03 / BIZNES MARKAZ</span><h3>MEDIHUB</h3><p>254 m² · Kompleks jihozlash</p></div></article></div></section>
+
+      <section className="process"><div className="eyebrow light">QANDAY ISHLAYMIZ</div><h2>Oddiy jarayon.<br/><em>Katta natija.</em></h2><div className="process-grid"><div><b>01</b><h3>Maslahat</h3><p>Talablaringiz va makon imkoniyatlarini o‘rganamiz.</p></div><div><b>02</b><h3>Loyiha</h3><p>O‘lchov, dizayn va mos mebel yechimini tayyorlaymiz.</p></div><div><b>03</b><h3>Ishlab chiqarish</h3><p>Kelishilgan material va standartlarda tayyorlaymiz.</p></div><div><b>04</b><h3>Yetkazish</h3><p>Mebelni olib boramiz va joylashtirishga yordam beramiz.</p></div></div></section>
+
+      <section className="reviews section" id="reviews"><div className="section-head"><div><div className="eyebrow">MIJOZLAR FIKRI</div><h2>Ishonch — eng katta<br/><em>natijamiz.</em></h2></div><div className="review-score"><strong>4.9<span>/5</span></strong><small>Mijozlar bahosi</small></div></div><div className="review-grid"><blockquote><div className="stars">★★★★★</div><p>“Ofisimiz uchun mebel tanlashda boshidan oxirigacha yordam berishdi. Natija juda chiroyli va qulay bo‘ldi.”</p><footer><b>Biznes mijoz</b><span>Toshkent</span></footer></blockquote><blockquote><div className="stars">★★★★★</div><p>“Sifat, xizmat va yetkazib berish bo‘yicha kutganimizdan ham yaxshi. Jamoaga rahmat.”</p><footer><b>Korporativ mijoz</b><span>Toshkent</span></footer></blockquote><blockquote><div className="stars">★★★★★</div><p>“Buyurtma asosida tayyorlangan mebellar makonimizga juda mos tushdi. Yana hamkorlik qilamiz.”</p><footer><b>Doimiy mijoz</b><span>O‘zbekiston</span></footer></blockquote></div></section>
+
+      <section className="cta" id="contacts"><div><div className="eyebrow light">LOYIHANGIZNI BOSHLAYMIZMI?</div><h2>Makonni birga<br/><em>yaratamiz.</em></h2><p>Mutaxassislarimiz siz bilan bog‘lanib, loyihangiz uchun yechim taklif qiladi.</p></div><form className="contact-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Ismingiz<input required placeholder="Ismingizni kiriting"/></label><label>Telefon raqamingiz<input required type="tel" placeholder="+998 __ ___ __ __"/></label><button className="btn btn-light" type="submit">{sent?"So‘rov qabul qilindi ✓":"Qayta qo‘ng‘iroq qilish ↗"}</button><small>Ma’lumotlaringiz faqat bog‘lanish uchun ishlatiladi.</small></form></section>
+
+      <section className="cart-strip" id="cart-panel"><div><span className="eyebrow">SIZNING TANLOVINGIZ</span><h2>Savat <em>({cart.length})</em></h2></div><div className="cart-items">{cart.length?cart.map((id,i)=><span key={i}>{products.find(p=>p.id===id)?.name} <button onClick={()=>setCart(old=>old.filter((_,j)=>j!==i))}>×</button></span>):<p>Hozircha savat bo‘sh. Katalogdan mahsulot tanlang.</p>}</div><a href="tel:+998947772272" className="btn btn-dark">Buyurtmani muhokama qilish ↗</a></section>
+
+      <footer className="footer"><div className="footer-top"><a className="logo footer-logo" href="#home"><span className="logo-mark">L</span><span>LOFTBEK<small>FURNITURE & INTERIOR</small></span></a><p>Yaxshi makon — yaxshi ishlarning boshlanishi.</p><a href="https://t.me/" target="_blank" rel="noreferrer">Telegram ↗</a></div><div className="footer-bottom"><span>© 2026 LOFTBEK. Barcha huquqlar himoyalangan.</span><span>Toshkent, Yangi Olmazor ko‘chasi, 16V</span><a href="tel:+998947772272">+998 (94) 777-22-72</a></div></footer>
+
+      {selected && <div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="product-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}>×</button><img src={selected.image} alt={selected.name}/><div><span className="eyebrow">{selected.category}</span><h2>{selected.name}</h2><p>{selected.detail}</p><strong>{money(selected.price)}</strong><button className="btn btn-dark" onClick={()=>{addToCart(selected.id);setSelected(null)}}>Savatga qo‘shish ＋</button></div></div></div>}
     </main>
   );
 }
