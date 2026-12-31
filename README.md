@@ -1,9 +1,9 @@
-# LOFTBEK — Furniture & Interior
+# TRIADA FURNITURE — Furniture & Interior
 
-AutoReply starter loyihasi LOFTBEK uslubidagi mebel katalogi va kompaniya saytiga aylantirilmoqda.
+AutoReply starter loyihasi TRIADA FURNITURE mebel katalogi va kompaniya saytiga aylantirilmoqda.
 
 ## Cloudflare Pages
-- Project: loftbek
+- Project: loftbek (Cloudflare Pages project identifier; rebrand in progress)
 - Production branch: loftbek-rebuild
 - Build command: npm run build
 - Output directory: out
