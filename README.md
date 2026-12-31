@@ -1,6 +1,6 @@
-# TRIADA FURNITURE — Furniture & Interior
+# LOFTAND — Furniture & Interior
 
-AutoReply starter loyihasi TRIADA FURNITURE mebel katalogi va kompaniya saytiga aylantirilmoqda.
+AutoReply starter loyihasi LOFTAND mebel katalogi va kompaniya saytiga aylantirilmoqda.
 
 ## Cloudflare Pages
 - Project: loftbek (Cloudflare Pages project identifier; rebrand in progress)
